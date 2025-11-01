@@ -1,0 +1,16 @@
+﻿@model MVC_CRUD.Models.LoginReq
+@{
+    Layout = null;
+}
+
+@Html.Partial("_Partial")
+<form asp-action="Login" method="post">
+
+    <label asp-for="UserName"></label>
+    <input name="UserName" />
+    <label asp-for="Password"></label>
+    <input name="Password"/>
+    <button>Submit</button>
+</form>
+
+

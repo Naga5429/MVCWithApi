@@ -1,0 +1,27 @@
+﻿@model List<MVC_CRUD.Models.UserDtls>
+@{
+    ViewData["Title"] = "CreateUser";
+}
+
+<a  asp-controller="Home" asp-action="Test">CreateUser</a>
+
+
+
+<table border="1">
+    <tr>
+        <th>UserName</th>
+        <th>Email</th>
+    </tr>
+   
+        @foreach(var ss in Model ){
+        <tr>
+            <td>@ss.UserName</td>
+            <td>@ss.Email</td>
+            <td>@Html.ActionLink("Edit", "EditUser", "Home", new { id = ss.UserId })</td>
+            <td>@Html.ActionLink("Delete", "DeleteUser", "Home", new { id = ss.UserId })</td>
+           
+        </tr>
+        }
+    
+
+</table>

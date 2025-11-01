@@ -1,0 +1,36 @@
+﻿@model MVC_CRUD.Models.CreateUser
+@{
+    ViewData["Title"] = "InsertUser";
+}
+
+<h1>InsertUser</h1>
+
+@if(ViewBag.ShowForm==true){
+    @using (Html.BeginForm("TestUploadFile", "Home", FormMethod.Post))
+    {
+        <div class="Create">
+        <label>UserName</label>
+        @Html.TextBoxFor(m => m.UserName)
+        <br />
+        <label>Password</label>
+            @Html.TextBoxFor(m => m.Password)
+            <input id="File" type="file" name="fileupload" />
+        <br />
+        <button type="submit">Create</button>
+            <br />
+        </div>
+    }
+}
+
+<script>
+    function UploadFile(){
+        debugger;
+ console.log('Upload Working')
+        var dd=document.getElementById('File');
+        var file=dd.files[0]
+        var ss=new FormData()
+        ss.append("file",file)
+          var xx=  fetch('/Home/UploadFile',{method:"Post",body:ss  })
+          console.log(xx)
+    }
+</script>

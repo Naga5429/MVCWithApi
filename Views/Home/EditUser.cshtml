@@ -1,0 +1,25 @@
+﻿@model MVC_CRUD.Models.UserDtls
+
+@{
+    ViewData["Title"] = "EditUser";
+}
+
+<h1>EditUser</h1>
+
+
+
+@using(@Html.BeginForm("UpdateUser","Home",FormMethod.Post)){
+<label>UserName</label>
+<input name="UserName" value=@Model.UserName />
+<label>Mobile</label>
+<input name="Phone" value=@Model.Phone />
+<input type="hidden" value=@Model.UserId name="UserId" />
+@* Need to Check y below code not working *@
+    @* <a asp-controller="Home" asp-action="CreateUser">Back</a> *@
+
+<button type="submit">Submit</button>
+   
+}
+<div>
+    
+</div>
